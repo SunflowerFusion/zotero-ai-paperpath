@@ -1,0 +1,11 @@
+#r86z-preferences { max-width: 760px; }
+#r86z-preferences .r86z-card { border: 1px solid color-mix(in srgb, currentColor 20%, transparent); border-radius: 8px; padding: 14px 16px; margin: 12px 0; }
+#r86z-preferences .r86z-hint { opacity: 0.8; font-size: 0.95em; margin-top: 4px; }
+#r86z-preferences .r86z-actions { gap: 8px; margin-top: 8px; }
+#r86z-preferences #r86z-status { font-weight: 600; margin-top: 14px; margin-bottom: 4px; }
+#r86z-preferences #r86z-always { margin-top: 0; }
+#r86z-preferences #r86z-recent { white-space: pre-wrap; font-size: 0.9em; padding: 8px 10px; border-radius: 6px; background: color-mix(in srgb, currentColor 7%, transparent); min-height: 3em; }
+
+#r86z-preferences .r90-mode {border:0;padding:0;margin:14px 0 8px}
+#r86z-preferences .r90-mode legend {font-weight:600}
+#r86z-preferences .r90-mode label {display:flex;align-items:center;gap:6px;margin:10px 0;cursor:pointer}

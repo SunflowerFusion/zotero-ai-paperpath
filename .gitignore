@@ -1,0 +1,11 @@
+*.xpi
+*.sqlite*
+*.log
+*.env
+__pycache__/
+*.pyc
+*.npy
+*.npz
+*.jsonl
+profile/
+data/

@@ -1,0 +1,18 @@
+<vbox xmlns:html="http://www.w3.org/1999/xhtml" id="r86z-preferences" class="main-section" flex="1">
+  <html:h2>AI PaperPath 1.0</html:h2>
+  <html:p>“我的文库”显示个人文库的全部条目。通过浏览器 Connector 保存到这里、未选择收藏夹的新文献会出现在“未分类条目”中。助手只处理开启后新保存的常规文献。</html:p>
+  <vbox class="r86z-card">
+    <checkbox id="r86z-enabled" native="true" label="自动归类浏览器新保存的未分类文献"/>
+    <html:p id="r86z-status"/>
+    <html:fieldset class="r90-mode">
+      <html:legend>归类方式</html:legend>
+      <html:label><html:input type="radio" name="r90-mode" id="r86z-strict" value="strict"/> 稳妥 · 只归入把握较高的文献</html:label>
+      <html:label><html:input type="radio" name="r90-mode" id="r86z-relaxed" value="relaxed"/> 宽松 · 优先找到合适的大类，可能增加误归</html:label>
+    </html:fieldset>
+    <html:p id="r86z-rule" class="r86z-hint"/>
+  </vbox>
+  <html:p>两档均静默运行。以上为基础门槛，实际值随匹配证据调整。最近 4096 次自动归入的原位置不作参考。将文献移至另一个收藏夹后，下一次匹配会优先参考纠正结果。细类不够明确而大类达标时，直接放进大类。没有合适的分类时保持未分类。</html:p>
+  <html:p class="r86z-hint">手动选择收藏夹的文献、群组文库和历史条目都会跳过。归入后显示红点，打开目标收藏夹后清除。</html:p>
+  <html:h3>本次归类记录</html:h3>
+  <html:pre id="r86z-recent"/>
+</vbox>
