@@ -6,6 +6,8 @@
 
 Built with **GPT-6.3 Astra**. Local automatic filing for new, unfiled Zotero Connector items. Windows x64 only. Classification runs offline.
 
+[下载 Windows x64 安装包](https://github.com/SunflowerFusion/zotero-ai-paperpath/releases/download/v1.0.0/AI-PaperPath-1.0.0-Windows-x64.xpi) · [版本说明与 SHA-256](https://github.com/SunflowerFusion/zotero-ai-paperpath/releases/tag/v1.0.0) · [MIT License](LICENSE)
+
 ## 安装
 
 1. 在仓库的 Releases 页面下载 Windows x64 版 XPI。源码压缩包不能直接安装。
