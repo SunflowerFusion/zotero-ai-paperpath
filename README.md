@@ -1,10 +1,12 @@
 # AI PaperPath 1.0
 
+**简体中文** · [English](README.en.md)
+
 **AI PaperPath 1.0** 是一款专为 Zotero 打造的智能文献自动归类插件，支持中英文文献识别、跨学科分类及个人收藏习惯学习。
 
 本项目使用 **GPT-6.3 Astra** 构建。文献分类采用本地部署的轻量化 AI 模型，无需联网、无需 API 密钥。
 
-Built with **GPT-6.3 Astra**. Local automatic filing for new, unfiled Zotero Connector items. Windows x64 only. Classification runs offline.
+**仅支持 Windows x64** · 支持中英文题录 · 插件界面为中文
 
 [下载 Windows x64 安装包](https://github.com/SunflowerFusion/zotero-ai-paperpath/releases/download/v1.0.0/AI-PaperPath-1.0.0-Windows-x64.xpi) · [版本说明与 SHA-256](https://github.com/SunflowerFusion/zotero-ai-paperpath/releases/tag/v1.0.0) · [MIT License](LICENSE)
 
