@@ -6,7 +6,7 @@ AI PaperPath automatically files papers you save with the Zotero Connector into 
 
 **Windows x64 only** · Supports English and Chinese metadata · Chinese interface
 
-[Download the Windows x64 installer (.xpi)](https://github.com/SunflowerFusion/zotero-ai-paperpath/releases/download/v1.0.0/AI-PaperPath-1.0.0-Windows-x64.xpi) · [Release notes and SHA-256 checksum](https://github.com/SunflowerFusion/zotero-ai-paperpath/releases/tag/v1.0.0) · [MIT license](LICENSE)
+[Download the Windows x64 installer (.xpi)](https://github.com/SunflowerFusion/zotero-ai-paperpath/releases/download/v1.0.1/AI-PaperPath-1.0.1-Windows-x64.xpi) · [Release notes and SHA-256 checksum](https://github.com/SunflowerFusion/zotero-ai-paperpath/releases/tag/v1.0.1) · [MIT license](LICENSE)
 
 Built with **GPT-6.3 Astra**. A lightweight model bundled with the plugin runs classification offline on your computer. You don’t need a cloud account or an API key.
 
@@ -17,7 +17,7 @@ Built with **GPT-6.3 Astra**. A lightweight model bundled with the plugin runs c
 3. Open **Tools → AI PaperPath** and select the checkbox at the top of the settings pane to enable automatic filing. Start with the first mode, **Conservative**.
 4. Save a paper to **My Library** with the Zotero Connector. Leave the collection unspecified. After a few seconds, look for a red dot beside the destination collection. Open it to clear the dot, or check the activity log in settings.
 
-Tested with Zotero 10.0.11 on Windows x64. The download is about 51 MB. The bundled runtime uses another 65 MB of disk space after first launch. To update, install the latest XPI from [Releases](https://github.com/SunflowerFusion/zotero-ai-paperpath/releases).
+Tested with Zotero 10.0.11 on Windows x64. The download is about 51 MB. The bundled runtime uses another 65 MB of disk space after first launch. If version 1.0.0 failed to install, download version 1.0.1 from [Releases](https://github.com/SunflowerFusion/zotero-ai-paperpath/releases).
 
 ## How filing works
 
@@ -42,7 +42,7 @@ Service files and logs are stored under `r87-ai` in your Zotero profile. When re
 
 ## Version, testing, and license
 
-Version 1.0.0 uses the R9.3 classification model and decision rules. The repository includes the interface, inference code, and selected tests. The XPI includes model weights and a Python runtime. Rebuilding the model requires training data and an environment that are not included here.
+Version 1.0.1 uses the R9.3 classification model and decision rules. The repository includes the interface, inference code, and selected tests. The XPI includes model weights and a Python runtime. Rebuilding the model requires training data and an environment that are not included here.
 
 The project source code is available under the [MIT license](LICENSE). Bundled third-party components retain their own licenses.
 

@@ -8,7 +8,7 @@
 
 **仅支持 Windows x64** · 支持中英文题录 · 插件界面为中文
 
-[下载 Windows x64 安装包](https://github.com/SunflowerFusion/zotero-ai-paperpath/releases/download/v1.0.0/AI-PaperPath-1.0.0-Windows-x64.xpi) · [版本说明与 SHA-256](https://github.com/SunflowerFusion/zotero-ai-paperpath/releases/tag/v1.0.0) · [MIT License](LICENSE)
+[下载 Windows x64 安装包](https://github.com/SunflowerFusion/zotero-ai-paperpath/releases/download/v1.0.1/AI-PaperPath-1.0.1-Windows-x64.xpi) · [版本说明与 SHA-256](https://github.com/SunflowerFusion/zotero-ai-paperpath/releases/tag/v1.0.1) · [MIT License](LICENSE)
 
 ## 安装
 
@@ -17,7 +17,7 @@
 3. 打开工具 → AI PaperPath 设置，开启自动归类。建议先使用稳妥档。
 4. 用浏览器 Connector 保存到“我的文库”。稍等片刻，查看收藏夹红点或设置中的归类记录。打开目标夹可清除红点。
 
-已在 Zotero 10.0.11 测试。安装包约 51 MB，首次运行另展开约 65 MB。此版本请通过 Releases 手动更新。
+已在 Zotero 10.0.11 测试。安装包约 51 MB，首次运行另展开约 65 MB。如 1.0.0 提示不兼容，请从上方链接安装 1.0.1。
 
 ## 归类范围
 
@@ -32,6 +32,6 @@
 
 ## 版本与测试
 
-公开版 1.0.0 沿用 R9.3 的分类模型和算法。链接中的测试记录对应 R9.3。源码目录包含插件界面、推理代码和部分测试，模型权重及 Python 运行库随 XPI 提供。此仓库不含完整训练环境或训练数据，无法仅凭源码重建模型。
+公开版 1.0.1 沿用 R9.3 的分类模型和算法。链接中的测试记录对应 R9.3。源码目录包含插件界面、推理代码和部分测试，模型权重及 Python 运行库随 XPI 提供。此仓库不含完整训练环境或训练数据，无法仅凭源码重建模型。
 
 [语言测试](VALIDATION.md) · [虚拟文库测试](VIRTUAL.md) · [第三方组件](THIRD_PARTY.md)

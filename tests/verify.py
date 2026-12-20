@@ -11,6 +11,13 @@ with zipfile.ZipFile(xpi) as z:
     names=z.namelist()
     assert len(set(names))==len(names)
     assert json.loads(z.read('manifest.json'))['applications']['zotero']['id']=='r86zotero@local.research'
+    manifest=json.loads(z.read("manifest.json"))
+    app=manifest["applications"]["zotero"]
+    assert app.get("update_url")=="https://github.com/SunflowerFusion/zotero-ai-paperpath/releases/latest/download/update.json"
+    assert app.get("strict_max_version")
+    updates=json.loads((xpi.parent/"update.json").read_text("utf8"))["addons"][app["id"]]["updates"]
+    assert any(u["version"]==manifest["version"] and u["update_hash"]=="sha256:"+sha
+               and u["update_link"].endswith("/v"+manifest["version"]+"/"+xpi.name) for u in updates)
     ElementTree.fromstring(z.read('content/preferences.xhtml'))
     runtime=0
     for n in names:
