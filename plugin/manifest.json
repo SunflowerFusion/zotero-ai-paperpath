@@ -1,8 +1,8 @@
 {
   "manifest_version": 2,
   "name": "AI PaperPath",
-  "version": "1.0.1",
-  "description": "将浏览器新保存的未分类文献自动归入现有 Zotero 收藏夹。支持中英文，使用本地模型离线分类。适用于 Windows x64。",
+  "version": "1.0.2",
+  "description": "本地 AI 自动归类浏览器新保存的文献，也可在未分类条目中一键匹配已有收藏夹。Windows x64。",
   "applications": {
     "zotero": {
       "id": "r86zotero@local.research",
@@ -10,5 +10,12 @@
       "strict_max_version": "10.*",
       "update_url": "https://github.com/SunflowerFusion/zotero-ai-paperpath/releases/latest/download/update.json"
     }
+  },
+  "icons": {
+    "32": "content/logo.png",
+    "48": "content/logo.png",
+    "64": "content/logo.png",
+    "96": "content/logo.png",
+    "128": "content/logo.png"
   }
 }

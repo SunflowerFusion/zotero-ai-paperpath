@@ -74,12 +74,12 @@ var R86Assistant = (function () {
     }
   }
 
-  async function ensureService() {
+  async function ensureService(explicit=false) {
     if (state.servicePromise) return state.servicePromise;
-    if (!state.started || !isEnabled()) throw new Error("自动分类未开启");
+    if (!state.started || (!explicit && !isEnabled())) throw new Error("自动分类未开启");
     var p = (async function () {
       await Zotero.R87Bundle.ensure(state.rootURI);
-      if(!state.started || !isEnabled()) throw new Error('已关闭');
+      if(!state.started || (!explicit && !isEnabled())) throw new Error('已关闭');
       var rt = await readRuntime();
       if (rt && await getHealth(rt)) { state.service = rt; return rt; }
       await appendEvent({ event: "service_starting" });
@@ -88,7 +88,7 @@ var R86Assistant = (function () {
       if (!rt || !(await getHealth(rt))) throw new Error("本地模型服务未通过健康检查");
       state.service = rt;
       await appendEvent({ event: "service_ready", port: rt.port, pid: rt.pid, engine_ready_seconds: rt.engine_ready_seconds });
-      if (!state.started || !isEnabled()) throw new Error("启动时自动分类已被关闭");
+      if (!state.started || (!explicit && !isEnabled())) throw new Error("启动时自动分类已被关闭");
       return rt;
     })();
     state.servicePromise = p;
@@ -421,11 +421,95 @@ var R86Assistant = (function () {
     await item.save({skipDateModifiedUpdate:true});
   }
 
+  const manualWindows=new Map();
+  let manual=null;
+  function unfiledView(win) {
+    const view=win.ZoteroPane?.itemsView;
+    const rows=view?.collectionTreeRows || (view?.collectionTreeRow?[view.collectionTreeRow]:[]);
+    if(rows.length===1 && rows[0].isUnfiled?.() && rows[0].ref?.libraryID===userLibraryID()) return view;
+  }
+  async function matchVisible(win,button) {
+    if(manual){manual.cancelled=true;return;}
+    const view=unfiledView(win);
+    if(!view || !state.started)return;
+    const run=manual={epoch,win,mode:mode(),cancelled:false,progress:"准备中"};
+    const valid=()=>state.started && run.epoch===epoch && !run.cancelled && run.mode===mode() && !!unfiledView(win);
+    let total=0,added=0,processed=0,problem="";
+    try {
+      const ids=Array.from(new Set(view.getSortedItems(false).filter(i=>!eligibleProblem(i)).map(i=>i.id)));
+      total=ids.length;
+      if(!total){problem="没有可匹配的文献";return;}
+      const base=await buildSnapshot(ids);
+      if(!base.docs.length){problem="请先在收藏夹中放入参考文献";return;}
+      if(!valid())return;
+      const rt=await ensureService(true);
+      for(let j=0;j<total && valid();j+=16){
+        const batch=ids.slice(j,j+16).filter(id=>!eligibleProblem(Zotero.Items.get(id)));
+        run.progress=processed+"/"+total;
+        if(!batch.length)continue;
+        const docs=base.docs.concat(batch.map(id=>docFromItem(Zotero.Items.get(id),[])));
+        const results=await postClassify(rt,{...base,docs},batch);
+        for(const [i,r] of results.entries()){
+          if(!valid())break;
+          processed++;
+          const item=Zotero.Items.get(batch[i]);
+          const dest=base.collections.find(c=>c.id===String(r.top_collection?.id));
+          if(!dest || !r.assigned || !r.auto_allowed || r.action!=="assign" || !(r.s_gate>=r.tau) || eligibleProblem(item))continue;
+          const saved=await Zotero.DB.executeTransaction(async()=>{
+            if(!valid() || eligibleProblem(item))return false;
+            await assignItem(item,dest.id);
+            return true;
+          });
+          if(saved){
+            added++;
+            recordAuto(item,dest.id);
+            Zotero.R87Badges?.mark(dest.id);
+            appendEvent({message:truncate(item.getField("title"),55)+" · 手动匹配 → "+collectionPath(base.collections,dest.id)});
+          }
+        }
+        await sleep(0);
+      }
+    } catch(e){Zotero.logError(e);problem="匹配中断";}
+    finally {
+      const summary=(problem || (valid()?"匹配完成":"已停止"))+" · 已归入 "+added+"/"+total;
+      appendEvent({message:summary});
+      button.textContent=summary;
+      button.resetAt=Date.now()+6000;
+      manual=null;
+    }
+  }
+  function attachManual(win){
+    if(manualWindows.has(win))return;
+    const doc=win.document;
+    let button;
+    function refresh(){
+      const bar=doc.getElementById("zotero-items-toolbar");
+      if(!bar)return;
+      if(!button || !button.isConnected){
+        button=doc.createElementNS("http://www.w3.org/1999/xhtml","button");
+        button.id="paperpath-match";
+        button.type="button";
+        button.title="按当前档位直接归入已有收藏夹，仅处理当前列表。再次点击停止，已归入的文献保留。";
+        button.style.cssText="flex:none;white-space:nowrap;height:26px;border:1px solid #7085a766;border-radius:6px;padding:0 8px 0 29px;color:inherit;background:transparent url("+state.rootURI+"content/logo.png) 6px center/18px 18px no-repeat;cursor:pointer;margin-inline:3px;";
+        button.addEventListener("click",()=>matchVisible(win,button));
+        bar.prepend(button);
+      }
+      button.hidden=!unfiledView(win);
+      if(button.hidden)return;
+      if(manual)button.textContent="停止匹配 "+manual.progress;
+      else if(button.textContent!=="匹配收藏夹" && (!button.resetAt || button.resetAt<Date.now()))button.textContent="匹配收藏夹";
+    }
+    const timer=win.setInterval(refresh,400);
+    manualWindows.set(win,()=>{win.clearInterval(timer);button?.remove();if(manual?.win===win)manual.cancelled=true;});
+    refresh();
+  }
+
   function onMainWindowLoad(win) {
     try {
       var doc = win.document;
       if (!doc || !doc.getElementById) return;
       Zotero.R87Badges?.attach(win);
+      attachManual(win);
       if (!doc.getElementById("r86z-menu-open")) {
         var popup = doc.getElementById("menu_ToolsPopup");
         if (popup) {
@@ -448,6 +532,7 @@ var R86Assistant = (function () {
   }
 
   function onMainWindowUnload(win) {
+    manualWindows.get(win)?.(); manualWindows.delete(win);
     try {
       var doc = win.document;
       if (!doc) return;
@@ -508,6 +593,8 @@ var R86Assistant = (function () {
     try { if (state.prefsSymbol) Zotero.Prefs.unregisterObserver(state.prefsSymbol); } catch (e) {}
     if(moveObserver!=null) Zotero.Notifier.unregisterObserver(moveObserver);
     moveObserver=null;
+    for(const detach of manualWindows.values())detach();
+    manualWindows.clear();
     recentMoves.clear();
     state.prefsSymbol = null;
     if (state.hookTimer) { clearInterval(state.hookTimer); state.hookTimer = null; }

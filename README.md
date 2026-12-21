@@ -1,14 +1,16 @@
-# AI PaperPath 1.0
+<img src="plugin/content/logo.png" width="88" alt="AI PaperPath">
+
+# AI PaperPath 1.0.2
 
 **简体中文** · [English](README.en.md)
 
-**AI PaperPath 1.0** 是一款专为 Zotero 打造的智能文献自动归类插件，支持中英文文献识别、跨学科分类及个人收藏习惯学习。
+**AI PaperPath 1.0.2** 是一款专为 Zotero 打造的智能文献自动归类插件，支持中英文文献识别、跨学科分类及个人收藏习惯学习。
 
 本项目使用 **GPT-6.3 Astra** 构建。文献分类采用本地部署的轻量化 AI 模型，无需联网、无需 API 密钥。
 
 **仅支持 Windows x64** · 支持中英文题录 · 插件界面为中文
 
-[下载 Windows x64 安装包](https://github.com/SunflowerFusion/zotero-ai-paperpath/releases/download/v1.0.1/AI-PaperPath-1.0.1-Windows-x64.xpi) · [版本说明与 SHA-256](https://github.com/SunflowerFusion/zotero-ai-paperpath/releases/tag/v1.0.1) · [MIT License](LICENSE)
+[下载 Windows x64 安装包](https://github.com/SunflowerFusion/zotero-ai-paperpath/releases/download/v1.0.2/AI-PaperPath-1.0.2-Windows-x64.xpi) · [版本说明与 SHA-256](https://github.com/SunflowerFusion/zotero-ai-paperpath/releases/tag/v1.0.2) · [MIT License](LICENSE)
 
 ## 安装
 
@@ -17,9 +19,17 @@
 3. 打开工具 → AI PaperPath 设置，开启自动归类。建议先使用稳妥档。
 4. 用浏览器 Connector 保存到“我的文库”。稍等片刻，查看收藏夹红点或设置中的归类记录。打开目标夹可清除红点。
 
-已在 Zotero 10.0.11 测试。安装包约 51 MB，首次运行另展开约 65 MB。如 1.0.0 提示不兼容，请从上方链接安装 1.0.1。
+已在 Zotero 10.0.11 测试。安装包约 52 MB，首次运行另展开约 65 MB。如 1.0.0 提示不兼容，请从上方链接安装 1.0.2。
 
-## 归类范围
+## 批量匹配未分类文献
+
+打开个人文库 → **未分类条目**，点击列表上方的 **匹配收藏夹**。插件按当前档位直接归入已有收藏夹。即使关闭浏览器自动归类，也能手动运行。
+
+- 操作范围是点击时列表中的全部未分类常规文献，包括历史文献。只选中几行不会缩小范围。可先搜索，再点击匹配。
+- 点击 **停止匹配** 或离开未分类页可中止后续匹配，已完成的归类保留。证据不足的条目保持未分类。
+- 目标收藏夹显示红点，工具栏显示归入数量。请检查匹配结果。
+
+## 自动归类范围
 
 - 只处理开启后通过浏览器新保存到个人文库的未分类常规条目。跳过已指定收藏夹的文献、历史条目和群组库。
 - 优先使用已有参考文献。细类不明确时可以归入父夹。证据不足时保留未分类。空夹无法单靠名称匹配。
@@ -32,6 +42,6 @@
 
 ## 版本与测试
 
-公开版 1.0.1 沿用 R9.3 的分类模型和算法。链接中的测试记录对应 R9.3。源码目录包含插件界面、推理代码和部分测试，模型权重及 Python 运行库随 XPI 提供。此仓库不含完整训练环境或训练数据，无法仅凭源码重建模型。
+公开版 1.0.2 沿用 R9.3 的分类模型和算法。链接中的测试记录对应 R9.3。源码目录包含插件界面、推理代码和部分测试，模型权重及 Python 运行库随 XPI 提供。此仓库不含完整训练环境或训练数据，无法仅凭源码重建模型。
 
 [语言测试](VALIDATION.md) · [虚拟文库测试](VIRTUAL.md) · [第三方组件](THIRD_PARTY.md)
